@@ -1,103 +1,152 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StepSeed (ステップシード) - Official</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: #f6fbf7;
-            color: #333;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-        .container {
-            background: white;
-            max-width: 480px;
-            width: 100%;
-            padding: 40px 30px;
-            border-radius: 24px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            text-align: center;
-        }
-        .icon {
-            font-size: 56px;
-            margin-bottom: 12px;
-        }
-        h1 {
-            font-size: 24px;
-            margin: 0 0 6px 0;
-            color: #2e7d32;
-        }
-        .subtitle {
-            font-size: 13px;
-            color: #66bb6a;
-            font-weight: 600;
-            margin-bottom: 18px;
-        }
-        p {
-            color: #666;
-            line-height: 1.6;
-            margin: 0 0 24px 0;
-            font-size: 15px;
-        }
-        .download-btn {
-            display: inline-block;
-            background: #2e7d32;
-            color: white;
-            padding: 12px 24px;
-            border-radius: 24px;
-            font-weight: 600;
-            font-size: 15px;
-            text-decoration: none;
-            margin-bottom: 24px;
-            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
-            transition: background 0.2s ease, transform 0.15s ease;
-        }
-        .download-btn:hover {
-            background: #1b5e20;
-            transform: translateY(-1px);
-        }
-        .links {
-            border-top: 1px solid #eee;
-            padding-top: 20px;
-            font-size: 13px;
-            color: #888;
-        }
-        .links p {
-            font-size: 13px;
-            margin-bottom: 8px;
-        }
-        .links a {
-            color: #2e7d32;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .links a:hover {
-            text-decoration: underline;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StepSeed（ステップシード）| 歩いて育てるやさしい歩数計</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: #f6f8f5;
+      color: #3d3a35;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 24px;
+      padding: 44px 28px 36px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(45, 75, 45, 0.06);
+    }
+    .icon-wrap {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background-color: #eef6ec;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(46, 125, 50, 0.12);
+    }
+    .icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .icon-fallback {
+      font-size: 40px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1f5c2e;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #4a8c57;
+      margin-bottom: 24px;
+    }
+    .lead {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2f2c27;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+    .desc {
+      font-size: 14px;
+      line-height: 1.85;
+      color: #5c5850;
+      margin-bottom: 28px;
+      word-break: keep-all;
+    }
+    .btn-download {
+      display: inline-block;
+      background-color: #2e7d32;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 15px 30px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(46, 125, 50, 0.25);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-download:hover {
+      background-color: #256629;
+      transform: translateY(-1px);
+    }
+    .sub-note {
+      font-size: 12px;
+      color: #8c877e;
+      margin-top: 10px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #eceae4;
+      margin: 28px 0 22px;
+    }
+    .footer-links {
+      font-size: 13px;
+      line-height: 2;
+      color: #6b665e;
+    }
+    .footer-links a {
+      color: #2e7d32;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="icon">🌱</div>
-        <h1>StepSeed</h1>
-        <div class="subtitle">ステップシード｜歩数計・妖精育成ポイ活</div>
-        <p>歩くたび、小さな妖精が育つ。<br>名前をつけて育てる3D芽の妖精と、歩数コインで回すカプセルガチャが楽しめる歩数計アプリ「StepSeed (ステップシード)」の公式ページです。</p>
-        
-        <a href="https://play.google.com/store/apps/details?id=com.stepseed.app" target="_blank" class="download-btn">Google Play でダウンロード (Android)</a>
-        
-        <div class="links">
-            <p>公式X (最新情報): <a href="https://x.com/stepseed_jp" target="_blank">@stepseed_jp</a></p>
-            <p>お問い合わせ: <a href="mailto:orangejs425@gmail.com">orangejs425@gmail.com</a></p>
-            <p style="margin: 0;"><a href="https://gist.github.com/stepseed-official/4ce26d7fa193635ce05a1ead0557999d" target="_blank">個人情報処理方針 (Privacy Policy)</a></p>
-        </div>
+  <main class="card">
+    <div class="icon-wrap">
+      <img src="icon.png" alt="StepSeed 妖精アイコン" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+      <span class="icon-fallback" style="display:none;">🌱</span>
     </div>
+
+    <h1>StepSeed</h1>
+    <p class="subtitle">ステップシード ｜ 歩いて育てるやさしい歩数計</p>
+
+    <p class="lead">歩くたび、小さな妖精が育つ。</p>
+    <p class="desc">
+      あなたの一歩が物語になる、<br />
+      やさしい歩数計アプリ「StepSeed」の公式ページです。<br />
+      毎日のお散歩で小さな妖精と出会い、<br />
+      歩数コインで回せるカプセルガチャも楽しめます。
+    </p>
+
+    <a class="btn-download" href="https://play.google.com/store/apps/details?id=com.stepseed.app" target="_blank" rel="noopener">
+      Google Play でダウンロード (Android)
+    </a>
+    <p class="sub-note">※ iOS版は今後順次対応予定です</p>
+
+    <hr />
+
+    <div class="footer-links">
+      <div>公式X（最新情報）：<a href="https://x.com/stepseed_jp" target="_blank" rel="noopener">@stepseed_jp</a></div>
+      <div>お問い合わせ：<a href="mailto:orangejs425@gmail.com">orangejs425@gmail.com</a></div>
+      <div><a href="privacy.html">個人情報処理方針（Privacy Policy）</a></div>
+    </div>
+  </main>
 </body>
 </html>
